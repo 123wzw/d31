@@ -1,0 +1,22 @@
+{
+  "name": "video-filter-platform",
+  "version": "1.0.0",
+  "description": "Real-time video filter processing platform with React, TypeScript, Rust Wasm, and Node.js",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "build:wasm": "cd wasm-filters && wasm-pack build --target web --out-dir ../frontend/public/wasm",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build": "npm run build:wasm && npm run build:frontend && npm run build:backend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "dev": "npm run build:wasm && concurrently \"npm run start:backend\" \"npm run start:frontend\""
+  },
+  "keywords": ["video", "filter", "wasm", "react", "rust"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
